@@ -4,13 +4,13 @@
 # distroless runtime image (no shell, no package manager, runs as UID 65532)
 # only receives the venv and the source. Both are pinned by index digest
 # (multi-arch); bump tag and digest together:
-#   docker buildx imagetools inspect registry.access.redhat.com/hi/python:3.14
-#   docker buildx imagetools inspect registry.access.redhat.com/hi/python:3.14-builder
+#   docker buildx imagetools inspect registry.access.redhat.com/hi/python:3.15
+#   docker buildx imagetools inspect registry.access.redhat.com/hi/python:3.15-builder
 #
 # No OS packages are installed: OpenCV is the headless wheel, which needs no
 # libGL/libX*, and the wheels bundle the native libraries they need.
 
-FROM registry.access.redhat.com/hi/python:3.15-builder@sha256:23946f7165034bad4723463340035f11ed3d2a3fa135a783dd81b02dba03982f AS build
+FROM registry.access.redhat.com/hi/python:3.15-builder@sha256:13c1f3ebaa28908739ec9db3401f0fd8cf10d2eeda1766dfd8abaf9f5eac4d90 AS build
 
 # The builder image runs as 65532 too; installing into /opt needs root.
 USER 0
@@ -22,7 +22,7 @@ COPY requirements.txt /tmp/requirements.txt
 RUN /opt/venv/bin/pip install --no-cache-dir --require-hashes -r /tmp/requirements.txt \
     && /opt/venv/bin/pip uninstall --yes pip
 
-FROM registry.access.redhat.com/hi/python:3.15@sha256:1dfb8bdd9b05a2cdb009bedba35d511442abbf162efd7dfce75530b6f0c903cc
+FROM registry.access.redhat.com/hi/python:3.15@sha256:406375d18626c4b5281c7e110b4c9b60f52d82a341f147d3b5c1126c1768f918
 
 WORKDIR /app
 ENV PATH=/opt/venv/bin:$PATH \
