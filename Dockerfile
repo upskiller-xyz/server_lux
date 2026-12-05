@@ -10,7 +10,7 @@
 # No OS packages are installed: OpenCV is the headless wheel, which needs no
 # libGL/libX*, and the wheels bundle the native libraries they need.
 
-FROM registry.access.redhat.com/hi/python:3.15-builder@sha256:23946f7165034bad4723463340035f11ed3d2a3fa135a783dd81b02dba03982f AS build
+FROM registry.access.redhat.com/hi/python:3.15-builder@sha256:c0c23bf80f44abe6463598225cddbc75d921d6019bf74c8c47cfa526eb34caf1 AS build
 
 # The builder image runs as 65532 too; installing into /opt needs root.
 USER 0
@@ -22,7 +22,7 @@ COPY requirements.txt /tmp/requirements.txt
 RUN /opt/venv/bin/pip install --no-cache-dir --require-hashes -r /tmp/requirements.txt \
     && /opt/venv/bin/pip uninstall --yes pip
 
-FROM registry.access.redhat.com/hi/python:3.15@sha256:1dfb8bdd9b05a2cdb009bedba35d511442abbf162efd7dfce75530b6f0c903cc
+FROM registry.access.redhat.com/hi/python:3.15@sha256:406375d18626c4b5281c7e110b4c9b60f52d82a341f147d3b5c1126c1768f918
 
 WORKDIR /app
 ENV PATH=/opt/venv/bin:$PATH \
